@@ -34,7 +34,7 @@ post_od    = 7;     // standoff post outer diameter
 screw_d    = 2.7;   // M3 self tapping pilot hole
 usb_open_w = 16;    // finger opening in the floor under the USB
 arch_w     = 26;    // rear cable arch width
-label      = "timbeach.com/rava8";
+label      = "timothyb.org/rava8";
 label_dep  = 0.6;
 
 /* ---- Derived ---- */
