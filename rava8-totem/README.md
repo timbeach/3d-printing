@@ -19,6 +19,16 @@ board's LED header sits in the 10 mm gap behind it and makes the front glow.
 
 Outer size: 42.8 x 88.7 x 22.6 mm. "RAVA8" is engraved on the right flank.
 
+## Two variants
+
+- **Totem** (`rava8_totem_*`): the display piece. Board stands vertical behind
+  a sliding diffuser with room for an LED; the USB plug hides inside the base
+  and the cable exits a rear arch. 42.8 x 88.7 x 22.6 mm.
+- **Slim** (`rava8_slim_*`): the sleek one. Board lies flat on posts, micro
+  USB exposed through a snug port in the end wall, sliding lid on top.
+  42 x 65 x 15 mm. A permanently soldered ICSP header does not fit under the
+  lid: program first, trim the pins, or set `icsp_window = true`.
+
 ## Files
 
 - `rava8_totem.scad`: the parametric source. Everything is a variable.
