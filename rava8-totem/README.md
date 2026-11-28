@@ -1,9 +1,8 @@
 # RAVA8 Desk Totem Enclosure
 
-**Status: draft, not yet test printed.** The dimensions come straight from the
-board's EAGLE design files and the boards are in hand, but no fit print has
-happened yet. If you print one before this notice disappears, treat it as a
-draft and check the "Before printing" section below.
+**Status: print validated.** Both variants have been printed on an FLSun V400
+in PLA; the board fit, the mounting holes, and the slim variant's USB port and
+sliding lid are confirmed against real JLCPCB-assembled boards.
 
 A parametric two part enclosure for the RAVA8 TRNG (gabrielguerrer/rava8_rng).
 No published enclosure exists for this board; this one is modeled from the
