@@ -34,7 +34,7 @@ post_od    = 7;     // standoff post outer diameter
 screw_d    = 2.7;   // M3 self tapping pilot hole
 usb_open_w = 16;    // finger opening in the floor under the USB
 arch_w     = 26;    // rear cable arch width
-label      = "RAVA8";
+label      = "timbeach.com/rava8";
 label_dep  = 0.6;
 
 /* ---- Derived ---- */
@@ -78,7 +78,7 @@ module body() {
     }
 
     // right side wall label, reads bottom to top when the totem stands
-    translate([outer_w - label_dep, wall + base_h + 4, outer_d/2])
+    translate([outer_w - label_dep, wall + 6, outer_d/2])
       rotate([90, 0, 90])
         linear_extrude(label_dep + 0.01)
           text(label, size = 6, font = "Liberation Sans:style=Bold",
