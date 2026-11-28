@@ -24,6 +24,8 @@ Outer size: 42.8 x 88.7 x 22.6 mm. "RAVA8" is engraved on the right flank.
 - `rava8_totem.scad`: the parametric source. Everything is a variable.
 - `rava8_totem_body.stl`: main shell. Print back face down, no supports.
 - `rava8_totem_diffuser.stl`: front panel. Print flat.
+- `gcode/`: ready to run G-code, sliced for an FLSun V400 (0.4 nozzle, PLA,
+  220/60, no supports). Other printers should slice the STLs instead.
 
 ## Print settings
 
