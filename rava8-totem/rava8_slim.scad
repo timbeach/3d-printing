@@ -42,8 +42,13 @@ recess_h   = 9;
 recess_keep= 1.2;   // wall thickness left inside the recess
 icsp_window = false; // true cuts a lid opening over the ICSP header
 label      = "timothyb.org/rava8";
-label_size = 4.5;
+label2     = "ionospherelabs.com";  // left flank, mirror-corrected
+label_size = 4.2;
 label_dep  = 0.5;
+lid_line1  = "Ionosphere";
+lid_line2  = "Labs";
+lid_text_size = 7;
+lid_text_dep  = 0.5;
 
 /* ---- Derived ---- */
 inner_w = pcb_w + 2*clr;
@@ -86,11 +91,18 @@ module body() {
     translate([port_cx - recess_w/2, outer_l - wall + recess_keep, port_cz - recess_h/2])
       cube([recess_w, wall, recess_h]);
 
-    // right side wall label
-    translate([outer_w - label_dep, 6, outer_h/2])
+    // right side wall label, reads from the right
+    translate([outer_w - label_dep, 5.3, outer_h/2])
       rotate([90, 0, 90])
         linear_extrude(label_dep + 0.01)
           text(label, size = label_size, font = "Liberation Sans:style=Bold",
+               halign = "left", valign = "center");
+
+    // left side wall label, reads from the left (mirror-corrected transform)
+    translate([label_dep, outer_l - 5.3, outer_h/2])
+      rotate([90, 0, -90])
+        linear_extrude(label_dep + 0.01)
+          text(label2, size = label_size, font = "Liberation Sans:style=Bold",
                halign = "left", valign = "center");
   }
 
@@ -116,6 +128,14 @@ module lid() {
       // over the ICSP header region (near the USB end, left half)
       translate([(outer_w - ch_w)/2*0 + board_x0 - (outer_w - lw)/2 + 6, board_y0 + 47 - 0.3, -1])
         cube([22, 12, lid_t + 2]);
+    // two line wordmark, engraved in the lid top, reading along the length
+    for (line = [[lid_line1, lw/2 + 5.5], [lid_line2, lw/2 - 5.5]])
+      translate([line[1], ll/2 + 3, lid_t - lid_text_dep])
+        rotate([0, 0, -90])
+          linear_extrude(lid_text_dep + 0.01)
+            text(line[0], size = lid_text_size,
+                 font = "Liberation Sans:style=Bold",
+                 halign = "center", valign = "center");
   }
 }
 
