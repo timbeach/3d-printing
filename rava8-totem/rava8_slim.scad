@@ -47,7 +47,7 @@ icsp_window = false;
 
 /* ---- Typography ---- */
 brand_font = "Noto Sans:style=Black";
-label      = "timothyb.org/rava8";   // right flank
+label      = "Quantum RNG";          // right flank
 label2     = "ionospherelabs.com";   // left flank
 label_size = 4.2;
 label_spc  = 0.95;  // letter spacing multiplier, <1 merges letters
