@@ -1,61 +1,69 @@
-// RAVA8 slim enclosure
+// RAVA8 slim enclosure, rev 2
 // Board lies flat, component side up, micro USB facing out the end wall
 // through a snug port opening. Sliding lid in side grooves, no supports.
-// Outer size roughly 42 x 65 x 15 mm.
 //
-// The board drops onto four M3 posts before the lid slides on. Note: a
-// permanently soldered ICSP header does not fit under the lid (pins stand
-// ~8 mm proud). Program boards before casing (press fit / tilt trick), trim
-// the header pins, or set icsp_window = true for a lid cutout.
+// Rev 2 changes: walls 3 mm (1.5 mm of material now remains outside the lid
+// groove, was 0.5), lid and lip thickened to 2 mm, typography reworked in
+// Noto Sans Black with tightened spacing so letters merge and engrave as
+// continuous channels, engrave depth 0.6 (three 0.2 layers), lid wordmark
+// moved clear of the grip ridges.
+//
+// The board drops onto four M3 posts before the lid slides on. A permanently
+// soldered ICSP header does not fit under the lid: program first, trim the
+// pins, or set icsp_window = true.
 //
 // Parts: -D 'part="body"' | -D 'part="lid"' | "all" for preview.
-// Print: body bottom down, lid flat. Lid in clear or white PLA if you want
-// light through the top later.
+// Print: body bottom down, lid flat (text up). PLA or PETG.
 
 part = "all"; // "body" | "lid" | "all"
 
 /* ---- Board facts (from rng_rava.brd, do not change) ---- */
 pcb_w  = 37.02;
-pcb_l  = 59.92;             // board runs along the case length
+pcb_l  = 59.92;
 pcb_t  = 1.6;
-hole_x = [3.865, 33.19];    // from board lower left, component side up
+hole_x = [3.865, 33.19];
 hole_y = [2.545, 57.37];
-usb_cx = 22.99;             // USB center from board left edge, this orientation
-usb_h  = 2.5;               // receptacle height above board top
+usb_cx = 22.99;
+usb_h  = 2.5;
 
 /* ---- Tunables ---- */
-wall       = 2.0;
+wall       = 3.0;   // rev 2: was 2.0
 floor_t    = 2.0;
-clr        = 0.5;   // board clearance each side
-standoff_h = 4;     // room for solder tails under the board
-comp_clr   = 4;     // room above the board surface (covers USB and crystal)
-lid_t      = 1.6;
+clr        = 0.5;
+standoff_h = 4;
+comp_clr   = 4;
+lid_t      = 2.0;   // rev 2: was 1.6
 lid_clr    = 0.4;
-groove     = 1.5;   // groove depth into each side wall
-lid_lip    = 1.5;   // material above the lid channel
+groove     = 1.5;
+lid_lip    = 2.0;   // rev 2: was 1.5
 post_od    = 7;
 screw_d    = 2.7;
-port_w     = 10;    // port hole for the micro USB metal shell
+port_w     = 10;
 port_h     = 4.5;
-recess_w   = 16;    // outside recess so the plug overmold seats close
+recess_w   = 16;
 recess_h   = 9;
-recess_keep= 1.2;   // wall thickness left inside the recess
-icsp_window = false; // true cuts a lid opening over the ICSP header
-label      = "timothyb.org/rava8";
-label2     = "ionospherelabs.com";  // left flank, mirror-corrected
+recess_keep= 1.2;
+icsp_window = false;
+
+/* ---- Typography ---- */
+brand_font = "Noto Sans:style=Black";
+label      = "timothyb.org/rava8";   // right flank
+label2     = "ionospherelabs.com";   // left flank
 label_size = 4.2;
-label_dep  = 0.5;
+label_spc  = 0.95;  // letter spacing multiplier, <1 merges letters
+label_dep  = 0.6;
 lid_line1  = "Ionosphere";
 lid_line2  = "Labs";
-lid_text_size = 7;
-lid_text_dep  = 0.5;
+lid_text_size = 6.5;
+lid_text_spc  = 0.9;
+lid_text_dep  = 0.6;
 
 /* ---- Derived ---- */
 inner_w = pcb_w + 2*clr;
 outer_w = inner_w + 2*wall;
 inner_l = pcb_l + 2*clr;
 outer_l = inner_l + 2*wall;
-cav_top = floor_t + standoff_h + pcb_t + comp_clr;  // lid channel bottom
+cav_top = floor_t + standoff_h + pcb_t + comp_clr;
 ch_t    = lid_t + lid_clr;
 outer_h = cav_top + ch_t + lid_lip;
 ch_w    = inner_w + 2*groove;
@@ -64,6 +72,7 @@ board_y0 = wall + clr;
 board_top = floor_t + standoff_h + pcb_t;
 port_cx = board_x0 + usb_cx;
 port_cz = board_top + usb_h/2;
+flank_margin = 9;  // flank text start inset from each end
 
 $fn = 48;
 
@@ -75,11 +84,11 @@ module body() {
     translate([wall, wall, floor_t])
       cube([inner_w, inner_l, outer_h]);
 
-    // lid channel: grooves into both side walls, full length to the far wall
+    // lid channel: grooves into both side walls, to the far wall
     translate([(outer_w - ch_w)/2, -0.1, cav_top])
       cube([ch_w, outer_l - wall + 0.1, ch_t]);
 
-    // lid entry: the near end wall is open from the channel up
+    // lid entry: near end wall open from the channel up
     translate([(outer_w - ch_w)/2, -0.1, cav_top])
       cube([ch_w, wall + 0.2, outer_h]);
 
@@ -91,19 +100,19 @@ module body() {
     translate([port_cx - recess_w/2, outer_l - wall + recess_keep, port_cz - recess_h/2])
       cube([recess_w, wall, recess_h]);
 
-    // right side wall label, reads from the right
-    translate([outer_w - label_dep, 5.3, outer_h/2])
+    // right flank label, reads from the right
+    translate([outer_w - label_dep, flank_margin, outer_h/2])
       rotate([90, 0, 90])
         linear_extrude(label_dep + 0.01)
-          text(label, size = label_size, font = "Liberation Sans:style=Bold",
-               halign = "left", valign = "center");
+          text(label, size = label_size, font = brand_font,
+               spacing = label_spc, halign = "left", valign = "center");
 
-    // left side wall label, reads from the left (mirror-corrected transform)
-    translate([label_dep, outer_l - 5.3, outer_h/2])
+    // left flank label, reads from the left (mirror-corrected transform)
+    translate([label_dep, outer_l - flank_margin, outer_h/2])
       rotate([90, 0, -90])
         linear_extrude(label_dep + 0.01)
-          text(label2, size = label_size, font = "Liberation Sans:style=Bold",
-               halign = "left", valign = "center");
+          text(label2, size = label_size, font = brand_font,
+               spacing = label_spc, halign = "left", valign = "center");
   }
 
   // standoff posts
@@ -125,17 +134,15 @@ module lid() {
       translate([lw/2 - 12, 3 + i*2.5, lid_t - 0.4])
         cube([24, 1.2, 0.5]);
     if (icsp_window)
-      // over the ICSP header region (near the USB end, left half)
-      translate([(outer_w - ch_w)/2*0 + board_x0 - (outer_w - lw)/2 + 6, board_y0 + 47 - 0.3, -1])
+      translate([board_x0 - (outer_w - lw)/2 + 6, board_y0 + 47 - 0.3, -1])
         cube([22, 12, lid_t + 2]);
-    // two line wordmark, engraved in the lid top, reading along the length
-    for (line = [[lid_line1, lw/2 + 5.5], [lid_line2, lw/2 - 5.5]])
-      translate([line[1], ll/2 + 3, lid_t - lid_text_dep])
+    // two line wordmark, reading along the length, clear of the ridges
+    for (line = [[lid_line1, lw/2 + 5.8], [lid_line2, lw/2 - 5.8]])
+      translate([line[1], ll/2 + 6, lid_t - lid_text_dep])
         rotate([0, 0, -90])
           linear_extrude(lid_text_dep + 0.01)
-            text(line[0], size = lid_text_size,
-                 font = "Liberation Sans:style=Bold",
-                 halign = "center", valign = "center");
+            text(line[0], size = lid_text_size, font = brand_font,
+                 spacing = lid_text_spc, halign = "center", valign = "center");
   }
 }
 
@@ -151,4 +158,4 @@ if (part == "all") {
       cube([pcb_w, pcb_l, pcb_t]);
 }
 
-echo(str("Slim outer: ", outer_w, " x ", outer_l, " x ", outer_h, " mm"));
+echo(str("Slim rev2 outer: ", outer_w, " x ", outer_l, " x ", outer_h, " mm"));
