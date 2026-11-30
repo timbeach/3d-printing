@@ -100,19 +100,19 @@ module body() {
     translate([port_cx - recess_w/2, outer_l - wall + recess_keep, port_cz - recess_h/2])
       cube([recess_w, wall, recess_h]);
 
-    // right flank label, reads from the right
-    translate([outer_w - label_dep, flank_margin, outer_h/2])
+    // right flank label, reads from the right, centered on the length
+    translate([outer_w - label_dep, outer_l/2, outer_h/2])
       rotate([90, 0, 90])
         linear_extrude(label_dep + 0.01)
           text(label, size = label_size, font = brand_font,
-               spacing = label_spc, halign = "left", valign = "center");
+               spacing = label_spc, halign = "center", valign = "center");
 
-    // left flank label, reads from the left (mirror-corrected transform)
-    translate([label_dep, outer_l - flank_margin, outer_h/2])
+    // left flank label, reads from the left (mirror-corrected), centered
+    translate([label_dep, outer_l/2, outer_h/2])
       rotate([90, 0, -90])
         linear_extrude(label_dep + 0.01)
           text(label2, size = label_size, font = brand_font,
-               spacing = label_spc, halign = "left", valign = "center");
+               spacing = label_spc, halign = "center", valign = "center");
   }
 
   // standoff posts
@@ -136,9 +136,10 @@ module lid() {
     if (icsp_window)
       translate([board_x0 - (outer_w - lw)/2 + 6, board_y0 + 47 - 0.3, -1])
         cube([22, 12, lid_t + 2]);
-    // two line wordmark, reading along the length, clear of the ridges
+    // two line wordmark, centered between the grip ridges and the far edge
+    ridge_top = 3 + 2*2.5 + 1.2;
     for (line = [[lid_line1, lw/2 + 5.8], [lid_line2, lw/2 - 5.8]])
-      translate([line[1], ll/2 + 6, lid_t - lid_text_dep])
+      translate([line[1], (ridge_top + ll)/2, lid_t - lid_text_dep])
         rotate([0, 0, -90])
           linear_extrude(lid_text_dep + 0.01)
             text(line[0], size = lid_text_size, font = brand_font,
