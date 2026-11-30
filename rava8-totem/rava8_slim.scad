@@ -142,19 +142,24 @@ module lid() {
     // two line wordmark, centered between the grip ridges and the far edge
     ridge_top = 3 + 2*2.5 + 1.2;
     cy = (ridge_top + ll)/2;
-    // brand pair, tight
-    for (line = [[lid_line1, lw/2 + 10.3], [lid_line2, lw/2 + 0.8]])
-      translate([line[1], cy, lid_t - lid_text_dep])
-        rotate([0, 0, -90])
-          linear_extrude(lid_text_dep + 0.01)
-            text(line[0], size = lid_text_size, font = brand_font,
-                 spacing = lid_text_spc, halign = "center", valign = "center");
-    // product line, separated and left-aligned with the brand block
-    translate([lw/2 - 11.2, cy + lid_sub_align, lid_t - lid_text_dep])
+    // Ionosphere, centered: defines the block and its left edge
+    translate([lw/2 + 10.3, cy, lid_t - lid_text_dep])
+      rotate([0, 0, -90])
+        linear_extrude(lid_text_dep + 0.01)
+          text(lid_line1, size = lid_text_size, font = brand_font,
+               spacing = lid_text_spc, halign = "center", valign = "center");
+    // Labs, left-aligned to the brand's left edge
+    translate([lw/2 + 0.8, cy + lid_sub_align, lid_t - lid_text_dep])
+      rotate([0, 0, -90])
+        linear_extrude(lid_text_dep + 0.01)
+          text(lid_line2, size = lid_text_size, font = brand_font,
+               spacing = lid_text_spc, halign = "left", valign = "center");
+    // Dual QRNG, centered beneath
+    translate([lw/2 - 11.2, cy, lid_t - lid_text_dep])
       rotate([0, 0, -90])
         linear_extrude(lid_text_dep + 0.01)
           text(lid_line3, size = lid_sub_size, font = brand_font,
-               spacing = lid_text_spc, halign = "left", valign = "center");
+               spacing = lid_text_spc, halign = "center", valign = "center");
   }
 }
 
