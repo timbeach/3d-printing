@@ -54,6 +54,8 @@ label_spc  = 0.95;  // letter spacing multiplier, <1 merges letters
 label_dep  = 0.6;
 lid_line1  = "Ionosphere";
 lid_line2  = "Labs";
+lid_line3  = "Dual QRNG";
+lid_sub_size = 4.5;
 lid_text_size = 6.5;
 lid_text_spc  = 0.9;
 lid_text_dep  = 0.6;
@@ -138,11 +140,13 @@ module lid() {
         cube([22, 12, lid_t + 2]);
     // two line wordmark, centered between the grip ridges and the far edge
     ridge_top = 3 + 2*2.5 + 1.2;
-    for (line = [[lid_line1, lw/2 + 5.8], [lid_line2, lw/2 - 5.8]])
+    for (line = [[lid_line1, lw/2 + 10.2, lid_text_size],
+                 [lid_line2, lw/2 - 1.4, lid_text_size],
+                 [lid_line3, lw/2 - 10.4, lid_sub_size]])
       translate([line[1], (ridge_top + ll)/2, lid_t - lid_text_dep])
         rotate([0, 0, -90])
           linear_extrude(lid_text_dep + 0.01)
-            text(line[0], size = lid_text_size, font = brand_font,
+            text(line[0], size = line[2], font = brand_font,
                  spacing = lid_text_spc, halign = "center", valign = "center");
   }
 }
