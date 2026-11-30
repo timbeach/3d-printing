@@ -56,6 +56,7 @@ lid_line1  = "Ionosphere";
 lid_line2  = "Labs";
 lid_line3  = "Dual QRNG";
 lid_sub_size = 4.5;
+lid_sub_align = 24.5;  // left edge offset: half the rendered Ionosphere length
 lid_text_size = 6.5;
 lid_text_spc  = 0.9;
 lid_text_dep  = 0.6;
@@ -140,14 +141,20 @@ module lid() {
         cube([22, 12, lid_t + 2]);
     // two line wordmark, centered between the grip ridges and the far edge
     ridge_top = 3 + 2*2.5 + 1.2;
-    for (line = [[lid_line1, lw/2 + 10.2, lid_text_size],
-                 [lid_line2, lw/2 - 1.4, lid_text_size],
-                 [lid_line3, lw/2 - 10.4, lid_sub_size]])
-      translate([line[1], (ridge_top + ll)/2, lid_t - lid_text_dep])
+    cy = (ridge_top + ll)/2;
+    // brand pair, tight
+    for (line = [[lid_line1, lw/2 + 10.3], [lid_line2, lw/2 + 0.8]])
+      translate([line[1], cy, lid_t - lid_text_dep])
         rotate([0, 0, -90])
           linear_extrude(lid_text_dep + 0.01)
-            text(line[0], size = line[2], font = brand_font,
+            text(line[0], size = lid_text_size, font = brand_font,
                  spacing = lid_text_spc, halign = "center", valign = "center");
+    // product line, separated and left-aligned with the brand block
+    translate([lw/2 - 11.2, cy + lid_sub_align, lid_t - lid_text_dep])
+      rotate([0, 0, -90])
+        linear_extrude(lid_text_dep + 0.01)
+          text(lid_line3, size = lid_sub_size, font = brand_font,
+               spacing = lid_text_spc, halign = "left", valign = "center");
   }
 }
 
