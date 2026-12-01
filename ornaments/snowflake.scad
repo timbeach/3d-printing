@@ -72,10 +72,12 @@ module snowflake() {
     linear_extrude(thickness)
         union() {
             hub2d();
+            // Arm 0 carries the hanging loop instead of a tip ornament,
+            // which would intrude into the 4 mm hole.
             for (a = [0 : 5])
                 rotate([0, 0, a * 60]) {
                     arm();
-                    tip2d();
+                    if (a > 0) tip2d();
                 }
             loop2d();
         }

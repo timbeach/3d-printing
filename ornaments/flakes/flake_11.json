@@ -6,10 +6,10 @@
     "arm_taper": 0.6,
     "n_branch": 2,
     "branch_pos": [
-      0.28,
-      0.35,
-      0.4,
-      0.42
+      0.27,
+      0.34,
+      0.38,
+      0.41
     ],
     "branch_ang": 38.88,
     "branch_frac": [

@@ -9,8 +9,11 @@ and rava8 now decorates the tree.
 The construction guarantees printability: the whole flake is one connected
 2D region (every branch roots on an arm spine, every arm roots on the hub)
 extruded once, so there are no overhangs, no supports, and nothing that can
-detach. Entropy only chooses within curated ranges; the minimum feature
-width is 1.6 mm everywhere.
+detach. Entropy only chooses within curated ranges; every structural member
+(spines, branches, hub walls, the loop) is at least 1.6 mm wide. The only
+exceptions are decorative: star-hub points and diamond-tip side vertices
+taper below that in their last millimeter, where the slicer rounds them to
+the nozzle width against a 2.4 mm thick backing.
 
 ## Usage
 
@@ -40,7 +43,7 @@ Each flake consumes exactly 16 bytes. Scalars map as
 | 1     | arm_w        | 2.6 to 4.0 mm                     |
 | 2     | arm_taper    | 0.4 to 0.75 (tip floor 1.6 mm)    |
 | 3     | n_branch     | 2 + b % 3                         |
-| 4-7   | branch_pos   | 0.22 to 0.78 of arm_l, sorted     |
+| 4-7   | branch_pos   | 0.22 to 0.73 of arm_l, sorted     |
 | 8     | branch_ang   | 38 to 66 degrees                  |
 | 9-12  | branch_frac  | 0.2 to 0.5 of arm_l               |
 | 13    | branch_w     | 1.6 to 2.6 mm                     |

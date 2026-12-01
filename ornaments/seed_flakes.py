@@ -25,7 +25,9 @@ RANGES = {
     "arm_l": (33.0, 37.5),
     "arm_w": (2.6, 4.0),
     "arm_taper": (0.4, 0.75),
-    "branch_pos": (0.22, 0.78),
+    # Upper bound 0.73 keeps the worst-case branch-to-loop gap at 1.7 mm
+    # (arm_l 33, branch_ang 38, branch_w 2.6); 0.78 left only 0.7 mm.
+    "branch_pos": (0.22, 0.73),
     "branch_ang": (38.0, 66.0),
     "branch_frac": (0.2, 0.5),
     "branch_w": (1.6, 2.6),
@@ -42,32 +44,36 @@ def read_entropy(source, n):
     """Read n bytes from source: a character device (set raw) or a file."""
     try:
         st = os.stat(source)
+        if not stat.S_ISCHR(st.st_mode):
+            with open(source, "rb") as f:
+                data = f.read(n)
+            if len(data) < n:
+                raise SystemExit(
+                    f"seed_flakes: {source} holds {len(data)} bytes, need {n}"
+                )
+            return data
+        fd = os.open(source, os.O_RDONLY)
     except OSError as e:
         raise SystemExit(f"seed_flakes: cannot read entropy source {source}: {e}")
-    if stat.S_ISCHR(st.st_mode):
-        fd = os.open(source, os.O_RDONLY)
-        try:
-            attrs = termios.tcgetattr(fd)
-            attrs[0] = attrs[1] = attrs[3] = 0  # iflag, oflag, lflag: raw
-            termios.tcsetattr(fd, termios.TCSANOW, attrs)
-            chunks = b""
-            while len(chunks) < n:
-                chunk = os.read(fd, n - len(chunks))
-                if not chunk:
-                    raise SystemExit(
-                        f"seed_flakes: entropy source {source} stopped streaming"
-                    )
-                chunks += chunk
-            return chunks
-        finally:
-            os.close(fd)
-    with open(source, "rb") as f:
-        data = f.read(n)
-    if len(data) < n:
-        raise SystemExit(
-            f"seed_flakes: {source} holds {len(data)} bytes, need {n}"
-        )
-    return data
+    try:
+        attrs = termios.tcgetattr(fd)
+        attrs[0] = attrs[1] = attrs[3] = 0  # iflag, oflag, lflag: raw
+        attrs[6][termios.VMIN] = 1  # block for at least one byte per read
+        attrs[6][termios.VTIME] = 0
+        termios.tcsetattr(fd, termios.TCSANOW, attrs)
+        chunks = b""
+        while len(chunks) < n:
+            chunk = os.read(fd, n - len(chunks))
+            if not chunk:
+                raise SystemExit(
+                    f"seed_flakes: entropy source {source} stopped streaming"
+                )
+            chunks += chunk
+        return chunks
+    except (OSError, termios.error) as e:
+        raise SystemExit(f"seed_flakes: cannot read entropy source {source}: {e}")
+    finally:
+        os.close(fd)
 
 
 def bytes_to_params(seed):
