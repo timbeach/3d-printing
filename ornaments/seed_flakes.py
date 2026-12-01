@@ -6,12 +6,19 @@ seed to snowflake.scad parameters within curated printable ranges, and
 records every seed so any flake can be re-rendered. Stdlib only.
 """
 
+import argparse
+import json
 import os
 import stat
+import subprocess
 import sys
 import termios
+from pathlib import Path
 
 SEED_BYTES = 16
+SCAD_FILE = Path(__file__).parent / "snowflake.scad"
+MIN_STL_BYTES = 10_000
+PNG_CAMERA = ["--imgsize=500,500", "--camera=0,0,0,0,0,0,220", "--projection=o"]
 
 # name: (low, high), mapped as lo + (b/255)*(hi-lo), rounded to 2 decimals
 RANGES = {
@@ -92,3 +99,54 @@ def params_to_args(params):
             rendered = str(value)
         args.extend(["-D", f"{name}={rendered}"])
     return args
+
+
+def _render(cmd, out_path, seed_hex, min_bytes=MIN_STL_BYTES):
+    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if result.returncode != 0 or not out_path.exists() or out_path.stat().st_size < min_bytes:
+        out_path.unlink(missing_ok=True)
+        print(f"seed_flakes: openscad failed for seed {seed_hex}", file=sys.stderr)
+        if result.stderr:
+            print(result.stderr.strip().splitlines()[-1], file=sys.stderr)
+        raise SystemExit(2)
+
+
+def generate(count, source, out_dir, render_png=False):
+    """Render count flakes from entropy in source; returns the STL paths."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    entropy = read_entropy(source, count * SEED_BYTES)
+    stls = []
+    for i in range(count):
+        seed = entropy[i * SEED_BYTES:(i + 1) * SEED_BYTES]
+        params = bytes_to_params(seed)
+        base = out_dir / f"flake_{i + 1:02d}"
+        base.with_suffix(".json").write_text(
+            json.dumps({"seed_hex": seed.hex(), "params": params}, indent=2) + "\n"
+        )
+        stl = base.with_suffix(".stl")
+        d_args = params_to_args(params)
+        _render(["openscad", "-o", str(stl)] + d_args + [str(SCAD_FILE)],
+                stl, seed.hex())
+        if render_png:
+            png = base.with_suffix(".png")
+            _render(["xvfb-run", "-a", "openscad", "-o", str(png)] + PNG_CAMERA
+                    + d_args + [str(SCAD_FILE)], png, seed.hex(), min_bytes=1_000)
+        stls.append(stl)
+    return stls
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--count", type=int, default=6, help="flakes to generate")
+    ap.add_argument("--source", default="/dev/ttyACM0", help="entropy device or file")
+    ap.add_argument("--out", default="flakes", help="output directory")
+    ap.add_argument("--png", action="store_true", help="also render preview PNGs")
+    args = ap.parse_args()
+    stls = generate(args.count, args.source, args.out, render_png=args.png)
+    for stl in stls:
+        print(stl)
+
+
+if __name__ == "__main__":
+    main()
