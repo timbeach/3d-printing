@@ -30,16 +30,17 @@ MED_SCAD = Path(__file__).parent / "medallion.scad"
 
 ANU_URL = "https://api.quantumnumbers.anu.edu.au?length={n}&type=uint8"
 MAX_NAME = 12
-NAME_RE = re.compile(r"^[A-Z]{1,12}$")
+# 1..12 chars, A-Z with underscores allowed between letters only
+NAME_RE = re.compile(r"^(?=[A-Z_]{1,12}$)[A-Z](?:[A-Z_]*[A-Z])?$")
 
 
 def validate_name(name):
-    """Uppercase and validate: 1..12 characters A-Z, nothing else."""
+    """Uppercase and validate: 1..12 characters A-Z, inner underscores ok."""
     upper = name.upper()
     if not NAME_RE.fullmatch(upper):
         raise ValueError(
-            f"name {name!r} must be 1 to {MAX_NAME} letters A-Z "
-            "(no spaces, digits, or accents) after uppercasing"
+            f"name {name!r} must be 1 to {MAX_NAME} characters A-Z, with "
+            "underscores only between letters (no spaces, digits, or accents)"
         )
     return upper
 

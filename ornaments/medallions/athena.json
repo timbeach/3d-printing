@@ -1,0 +1,25 @@
+{
+  "name": "ATHENA",
+  "seed_hex": "5a6425faac11d9c847c0965f215789e7",
+  "params": {
+    "arm_w": 3.15,
+    "arm_taper": 0.45,
+    "n_branch": 3,
+    "branch_pos": [
+      0.25,
+      0.56,
+      0.62,
+      0.65
+    ],
+    "branch_ang": 45.8,
+    "branch_frac": [
+      0.43,
+      0.38,
+      0.31,
+      0.24
+    ],
+    "branch_w": 1.94,
+    "hub_style": 2,
+    "hub_r": 7.11
+  }
+}

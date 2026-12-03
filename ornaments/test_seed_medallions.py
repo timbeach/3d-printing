@@ -17,7 +17,14 @@ def test_validate_name_uppercases():
     assert validate_name("dani") == "DANI"
 
 
-@pytest.mark.parametrize("bad", ["", "MASON CHAN", "ZOË", "WXYZWXYZWXYZX"])
+def test_validate_name_allows_inner_underscore():
+    assert validate_name("Beach_Family") == "BEACH_FAMILY"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    ["", "MASON CHAN", "ZOË", "WXYZWXYZWXYZX", "_BEACH", "BEACH_", "_"],
+)
 def test_validate_name_rejects(bad):
     with pytest.raises(ValueError):
         validate_name(bad)

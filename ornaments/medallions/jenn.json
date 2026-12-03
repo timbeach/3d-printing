@@ -1,0 +1,25 @@
+{
+  "name": "JENN",
+  "seed_hex": "33dde90f8d4b6822ab8f305be3bd2333",
+  "params": {
+    "arm_w": 3.81,
+    "arm_taper": 0.72,
+    "n_branch": 2,
+    "branch_pos": [
+      0.29,
+      0.37,
+      0.43,
+      0.5
+    ],
+    "branch_ang": 56.78,
+    "branch_frac": [
+      0.37,
+      0.26,
+      0.31,
+      0.47
+    ],
+    "branch_w": 2.34,
+    "hub_style": 2,
+    "hub_r": 5.91
+  }
+}

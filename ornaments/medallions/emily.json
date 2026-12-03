@@ -1,0 +1,25 @@
+{
+  "name": "EMILY",
+  "seed_hex": "38d5a1e3752db458a1bf734a72063559",
+  "params": {
+    "arm_w": 3.77,
+    "arm_taper": 0.62,
+    "n_branch": 4,
+    "branch_pos": [
+      0.31,
+      0.4,
+      0.45,
+      0.58
+    ],
+    "branch_ang": 55.68,
+    "branch_frac": [
+      0.42,
+      0.34,
+      0.29,
+      0.33
+    ],
+    "branch_w": 1.62,
+    "hub_style": 2,
+    "hub_r": 6.12
+  }
+}

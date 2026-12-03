@@ -1,0 +1,25 @@
+{
+  "name": "APOLLO",
+  "seed_hex": "c0ded2d239ca22e11832e899a63b8532",
+  "params": {
+    "arm_w": 3.82,
+    "arm_taper": 0.69,
+    "n_branch": 2,
+    "branch_pos": [
+      0.29,
+      0.33,
+      0.62,
+      0.67
+    ],
+    "branch_ang": 40.64,
+    "branch_frac": [
+      0.26,
+      0.47,
+      0.38,
+      0.4
+    ],
+    "branch_w": 1.83,
+    "hub_style": 1,
+    "hub_r": 7.06
+  }
+}

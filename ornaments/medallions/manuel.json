@@ -1,0 +1,25 @@
+{
+  "name": "MANUEL",
+  "seed_hex": "170569a9457270409bfdc5036625d517",
+  "params": {
+    "arm_w": 2.63,
+    "arm_taper": 0.54,
+    "n_branch": 3,
+    "branch_pos": [
+      0.35,
+      0.36,
+      0.44,
+      0.45
+    ],
+    "branch_ang": 55.02,
+    "branch_frac": [
+      0.5,
+      0.43,
+      0.2,
+      0.32
+    ],
+    "branch_w": 1.75,
+    "hub_style": 0,
+    "hub_r": 8.01
+  }
+}

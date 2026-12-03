@@ -1,0 +1,25 @@
+{
+  "name": "ELLIOTT",
+  "seed_hex": "ee33218f4353dd1407bd73b00099c949",
+  "params": {
+    "arm_w": 2.88,
+    "arm_taper": 0.45,
+    "n_branch": 4,
+    "branch_pos": [
+      0.26,
+      0.35,
+      0.39,
+      0.66
+    ],
+    "branch_ang": 38.77,
+    "branch_frac": [
+      0.42,
+      0.34,
+      0.41,
+      0.2
+    ],
+    "branch_w": 2.2,
+    "hub_style": 0,
+    "hub_r": 7.86
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "EZRA",
+  "seed_hex": "3d9e97067313a444d9bd764f85ed9911",
+  "params": {
+    "arm_w": 3.47,
+    "arm_taper": 0.61,
+    "n_branch": 2,
+    "branch_pos": [
+      0.26,
+      0.36,
+      0.45,
+      0.55
+    ],
+    "branch_ang": 61.83,
+    "branch_frac": [
+      0.42,
+      0.34,
+      0.29,
+      0.36
+    ],
+    "branch_w": 2.53,
+    "hub_style": 0,
+    "hub_r": 7.3
+  }
+}
