@@ -1,0 +1,25 @@
+{
+  "name": "REAGAN",
+  "seed_hex": "2aae535db9ae89c872ae9cb7b02a3cf4",
+  "params": {
+    "arm_w": 3.56,
+    "arm_taper": 0.51,
+    "n_branch": 2,
+    "branch_pos": [
+      0.49,
+      0.57,
+      0.59,
+      0.62
+    ],
+    "branch_ang": 50.52,
+    "branch_frac": [
+      0.4,
+      0.38,
+      0.42,
+      0.41
+    ],
+    "branch_w": 1.76,
+    "hub_style": 0,
+    "hub_r": 6.21
+  }
+}

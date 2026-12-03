@@ -1,0 +1,25 @@
+{
+  "name": "HARLINS",
+  "seed_hex": "98df00302e77cc45dbe5dfa587b18cbb",
+  "params": {
+    "arm_w": 3.82,
+    "arm_taper": 0.4,
+    "n_branch": 2,
+    "branch_pos": [
+      0.31,
+      0.36,
+      0.46,
+      0.63
+    ],
+    "branch_ang": 62.05,
+    "branch_frac": [
+      0.47,
+      0.46,
+      0.39,
+      0.36
+    ],
+    "branch_w": 2.29,
+    "hub_style": 2,
+    "hub_r": 7.15
+  }
+}
