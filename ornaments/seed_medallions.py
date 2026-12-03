@@ -7,7 +7,9 @@ seed_flakes entropy source), and the seed hex engraved on the back.
 """
 
 import argparse
+import functools
 import json
+import math
 import os
 import re
 import sys
@@ -57,14 +59,17 @@ def parse_anu_response(body, n):
         payload = json.loads(body)
     except ValueError:
         raise SystemExit("seed_medallions: ANU response is not JSON")
-    if not payload.get("success"):
-        raise SystemExit(f"seed_medallions: ANU request failed: {payload}")
+    if not isinstance(payload, dict) or not payload.get("success"):
+        raise SystemExit(f"seed_medallions: ANU request failed: {payload!r}")
     data = payload.get("data", [])
     if len(data) < n:
         raise SystemExit(
             f"seed_medallions: ANU returned {len(data)} numbers, need {n}"
         )
-    return bytes(data[:n])
+    try:
+        return bytes(data[:n])
+    except (ValueError, TypeError):
+        raise SystemExit("seed_medallions: ANU data is not bytes (0..255 ints)")
 
 
 def read_entropy_anu(n):
@@ -83,9 +88,47 @@ def read_entropy_anu(n):
     return parse_anu_response(body, n)
 
 
+# Front-text layout constants, kept in sync with medallion.scad
+NAME_SIZE = 6.0
+NAME_GAP = 1.2
+TEXT_R = 31.0
+MAX_NAME_ARC_DEG = 140.0
+
+
+@functools.lru_cache(maxsize=1)
+def _glyph_table():
+    """Glyph widths parsed from medallion.scad: one source of truth."""
+    text = MED_SCAD.read_text()
+    chars = re.search(r'glyph_chars = "([^"]+)";', text).group(1)
+    widths = [float(w) for w in
+              re.search(r"glyph_w = \[([^\]]+)\];", text).group(1).split(",")]
+    return dict(zip(chars, widths))
+
+
+def name_arc_degrees(name):
+    """Arc the name will span on the medallion's front, in degrees."""
+    table = _glyph_table()
+    mm = (sum(table[c] for c in name) * NAME_SIZE / 6.0
+          + NAME_GAP * (len(name) - 1))
+    return mm * 180.0 / (math.pi * TEXT_R)
+
+
 def generate_medallions(names, source, out_dir, render_png=False):
     """Render one medallion per name; returns the STL paths in input order."""
     cleaned = [validate_name(n) for n in names]  # fail before spending entropy
+    seen = set()
+    for name in cleaned:
+        if name in seen:
+            raise ValueError(
+                f"duplicate name {name}: each recipient needs a distinct name"
+            )
+        seen.add(name)
+        arc = name_arc_degrees(name)
+        if arc > MAX_NAME_ARC_DEG:
+            raise ValueError(
+                f"name {name} spans {arc:.0f} degrees of arc, over the "
+                f"{MAX_NAME_ARC_DEG:.0f} degree limit; use a shorter name"
+            )
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     total = len(cleaned) * SEED_BYTES

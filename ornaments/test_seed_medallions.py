@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+import seed_medallions
 from seed_medallions import (
     generate_medallions,
     medallion_params,
@@ -36,7 +37,15 @@ def test_parse_anu_response_roundtrip():
 
 
 @pytest.mark.parametrize(
-    "body", [b"not json", b'{"success": false}', b'{"success": true, "data": [1, 2]}']
+    "body",
+    [
+        b"not json",
+        b'{"success": false}',
+        b'{"success": true, "data": [1, 2]}',
+        b"[1, 2, 3]",  # valid JSON, not an object
+        b'{"success": true, "data": ["x", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}',
+        b'{"success": true, "data": [999, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}',
+    ],
 )
 def test_parse_anu_response_failures_exit(body):
     with pytest.raises(SystemExit):
@@ -63,13 +72,63 @@ def test_medallion_loop_hole_stays_open(tmp_path):
     src = tmp_path / "e.bin"
     src.write_bytes(bytes(16))
     out = generate_medallions(["Zim"], str(src), tmp_path / "m")
-    verts = [
-        v for v in _stl_vertices(out[0])
-        if (v[0] ** 2 + (v[1] - 37.5) ** 2) ** 0.5 < 1.9
+    dists = [
+        (v[0] ** 2 + (v[1] - 39) ** 2) ** 0.5 for v in _stl_vertices(out[0])
     ]
-    assert verts == []
+    assert not any(d < 1.9 for d in dists)  # nothing intrudes into the hole
+    assert any(1.9 <= d <= 2.1 for d in dists)  # and the hole rim exists
 
 
 def test_bad_name_rejected_before_entropy(tmp_path):
     with pytest.raises(ValueError):
         generate_medallions(["ok", "No Good"], "/nonexistent", tmp_path / "m")
+
+
+def test_duplicate_names_rejected_before_entropy(tmp_path):
+    with pytest.raises(ValueError, match="duplicate"):
+        generate_medallions(["Alex", "alex"], "/nonexistent", tmp_path / "m")
+
+
+def test_overlong_arc_name_rejected_before_entropy(tmp_path):
+    # 12 W's pass the character-count rule but cannot fit the name arc
+    with pytest.raises(ValueError, match="arc"):
+        generate_medallions(["WWWWWWWWWWWW"], "/nonexistent", tmp_path / "m")
+
+
+def _stl_components(stl_path):
+    import subprocess  # noqa: F401  (kept local; helper is test-only)
+    verts, tris, cur = {}, [], []
+    for line in stl_path.read_text().splitlines():
+        p = line.split()
+        if p and p[0] == "vertex":
+            v = tuple(round(float(x), 4) for x in p[1:4])
+            cur.append(verts.setdefault(v, len(verts)))
+            if len(cur) == 3:
+                tris.append(tuple(cur))
+                cur = []
+    parent = list(range(len(verts)))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    for a, b, c in tris:
+        parent[find(b)] = find(a)
+        parent[find(c)] = find(a)
+    return len({find(i) for i in range(len(verts))})
+
+
+@pytest.mark.parametrize("pair", ["MM", "WW"])
+def test_wide_adjacent_glyphs_stay_separate(tmp_path, pair):
+    # Regression for the NASON bug: at too-tight arc spacing, wide glyphs
+    # weld together and the engraved name misreads.
+    import subprocess
+    stl = tmp_path / f"{pair}.stl"
+    subprocess.run(
+        ["openscad", "-o", str(stl), "-D", "text_only=1",
+         "-D", f'name="{pair}"', str(seed_medallions.MED_SCAD)],
+        check=True, capture_output=True,
+    )
+    assert _stl_components(stl) == 2
