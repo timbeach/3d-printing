@@ -6,14 +6,25 @@ by quantum random bytes from the ANU Quantum Numbers API (or any
 seed_flakes entropy source), and the seed hex engraved on the back.
 """
 
+import argparse
 import json
 import os
 import re
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 
-from seed_flakes import SEED_BYTES, bytes_to_params
+from seed_flakes import (
+    PNG_CAMERA,
+    SEED_BYTES,
+    _render,
+    bytes_to_params,
+    params_to_args,
+    read_entropy,
+)
+
+MED_SCAD = Path(__file__).parent / "medallion.scad"
 
 ANU_URL = "https://api.quantumnumbers.anu.edu.au?length={n}&type=uint8"
 MAX_NAME = 12
@@ -70,3 +81,60 @@ def read_entropy_anu(n):
     except (urllib.error.URLError, OSError) as e:
         raise SystemExit(f"seed_medallions: ANU request failed: {e}")
     return parse_anu_response(body, n)
+
+
+def generate_medallions(names, source, out_dir, render_png=False):
+    """Render one medallion per name; returns the STL paths in input order."""
+    cleaned = [validate_name(n) for n in names]  # fail before spending entropy
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    total = len(cleaned) * SEED_BYTES
+    entropy = read_entropy_anu(total) if source == "anu" else read_entropy(source, total)
+    stls = []
+    for i, name in enumerate(cleaned):
+        seed = entropy[i * SEED_BYTES:(i + 1) * SEED_BYTES]
+        params = medallion_params(seed)
+        base = out_dir / name.lower()
+        base.with_suffix(".json").write_text(
+            json.dumps({"name": name, "seed_hex": seed.hex(), "params": params},
+                       indent=2) + "\n"
+        )
+        d_args = params_to_args(params) + [
+            "-D", f'name="{name}"',
+            "-D", 'year="2026"',
+            "-D", f'seed_hex="{seed.hex()}"',
+        ]
+        stl = base.with_suffix(".stl")
+        _render(["openscad", "-o", str(stl)] + d_args + [str(MED_SCAD)],
+                stl, seed.hex())
+        if render_png:
+            png = base.with_suffix(".png")
+            _render(["xvfb-run", "-a", "openscad", "-o", str(png)] + PNG_CAMERA
+                    + d_args + [str(MED_SCAD)], png, seed.hex(), min_bytes=1_000)
+        stls.append(stl)
+    return stls
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--names", required=True, help="file with one name per line")
+    ap.add_argument("--source", default="anu",
+                    help='"anu" or an entropy device/file path')
+    ap.add_argument("--out", default="medallions", help="output directory")
+    ap.add_argument("--png", action="store_true", help="also render preview PNGs")
+    args = ap.parse_args()
+    names = [ln.strip() for ln in Path(args.names).read_text().splitlines()
+             if ln.strip()]
+    if not names:
+        ap.error(f"{args.names} contains no names")
+    try:
+        stls = generate_medallions(names, args.source, args.out,
+                                   render_png=args.png)
+    except ValueError as e:
+        raise SystemExit(f"seed_medallions: {e}")
+    for stl in stls:
+        print(stl)
+
+
+if __name__ == "__main__":
+    main()

@@ -61,6 +61,29 @@ python3 -c "import sys; sys.stdout.buffer.write(bytes.fromhex('SEEDHEX'))" > /tm
 python3 seed_flakes.py --count 1 --source /tmp/seed.bin --out /tmp/reprint
 ```
 
+## Medallions (personalized)
+
+`medallion.scad` wraps the same seeded snowflake in a 70 mm ring with the
+recipient's name arced on the front, "2026" below, and the seed hex
+engraved on the back (mirrored, so it reads correctly when flipped).
+The interior snowflake uses the same parameter mapping with `arm_l`
+fixed at 29 mm and no tip ornaments; the ring is the structure.
+
+```
+printf "MASON\nDANI\n" > names.txt
+python3 seed_medallions.py --names names.txt --source anu --out medallions --png
+```
+
+- `--source anu` fetches genuinely quantum bytes (vacuum fluctuation
+  measurements) from the ANU Quantum Numbers API. Get a free key at
+  quantumnumbers.anu.edu.au and export it as `ANU_QRNG_KEY`. One request
+  covers the whole list (16 bytes per person, up to 64 people).
+- Any entropy device or file also works: `--source /dev/ttyACM0`.
+- Names: one per line, 1 to 12 letters, A-Z only after uppercasing;
+  the run refuses bad names before spending any entropy.
+- Reproduce from a sidecar exactly as with the flakes: feed the recorded
+  `seed_hex` back as a 16-byte file.
+
 ## Printing
 
 - Material: translucent PETG (looks like stained glass in front of tree
