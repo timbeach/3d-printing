@@ -1,0 +1,25 @@
+{
+  "name": "JUSTIN",
+  "seed_hex": "ee10a0ca519fec79eff4c925746dfff7",
+  "params": {
+    "arm_w": 2.69,
+    "arm_taper": 0.62,
+    "n_branch": 3,
+    "branch_pos": [
+      0.38,
+      0.46,
+      0.54,
+      0.69
+    ],
+    "branch_ang": 64.24,
+    "branch_frac": [
+      0.49,
+      0.44,
+      0.24,
+      0.34
+    ],
+    "branch_w": 2.03,
+    "hub_style": 0,
+    "hub_r": 8.5
+  }
+}

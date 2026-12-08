@@ -1,0 +1,25 @@
+{
+  "name": "ALEX",
+  "seed_hex": "afbf830d9663205f12611330ba1196cf",
+  "params": {
+    "arm_w": 3.65,
+    "arm_taper": 0.58,
+    "n_branch": 3,
+    "branch_pos": [
+      0.28,
+      0.41,
+      0.42,
+      0.52
+    ],
+    "branch_ang": 39.98,
+    "branch_frac": [
+      0.31,
+      0.22,
+      0.26,
+      0.42
+    ],
+    "branch_w": 1.67,
+    "hub_style": 0,
+    "hub_r": 7.26
+  }
+}

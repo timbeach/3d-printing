@@ -1,0 +1,25 @@
+{
+  "name": "GABI",
+  "seed_hex": "687d30e1f069933b3581f8103117e1a3",
+  "params": {
+    "arm_w": 3.29,
+    "arm_taper": 0.47,
+    "n_branch": 2,
+    "branch_pos": [
+      0.34,
+      0.43,
+      0.51,
+      0.7
+    ],
+    "branch_ang": 43.82,
+    "branch_frac": [
+      0.35,
+      0.49,
+      0.22,
+      0.26
+    ],
+    "branch_w": 1.69,
+    "hub_style": 0,
+    "hub_r": 8.15
+  }
+}

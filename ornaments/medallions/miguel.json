@@ -1,0 +1,25 @@
+{
+  "name": "MIGUEL",
+  "seed_hex": "d7c4e557766054437faad281597d7b6e",
+  "params": {
+    "arm_w": 3.68,
+    "arm_taper": 0.71,
+    "n_branch": 2,
+    "branch_pos": [
+      0.35,
+      0.39,
+      0.41,
+      0.46
+    ],
+    "branch_ang": 51.95,
+    "branch_frac": [
+      0.4,
+      0.45,
+      0.35,
+      0.3
+    ],
+    "branch_w": 2.09,
+    "hub_style": 0,
+    "hub_r": 6.95
+  }
+}
