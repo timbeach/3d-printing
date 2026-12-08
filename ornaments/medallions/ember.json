@@ -1,0 +1,25 @@
+{
+  "name": "EMBER",
+  "seed_hex": "4002c881be1e1fa2b6b050385c969a86",
+  "params": {
+    "arm_w": 2.61,
+    "arm_taper": 0.67,
+    "n_branch": 2,
+    "branch_pos": [
+      0.28,
+      0.28,
+      0.54,
+      0.6
+    ],
+    "branch_ang": 57.98,
+    "branch_frac": [
+      0.41,
+      0.29,
+      0.27,
+      0.31
+    ],
+    "branch_w": 2.19,
+    "hub_style": 1,
+    "hub_r": 7.31
+  }
+}

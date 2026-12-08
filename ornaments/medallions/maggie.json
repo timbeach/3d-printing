@@ -1,0 +1,25 @@
+{
+  "name": "MAGGIE",
+  "seed_hex": "2639c5a65f77cbd2d2da36c3f4ec367d",
+  "params": {
+    "arm_w": 2.91,
+    "arm_taper": 0.67,
+    "n_branch": 3,
+    "branch_pos": [
+      0.41,
+      0.46,
+      0.63,
+      0.64
+    ],
+    "branch_ang": 61.06,
+    "branch_frac": [
+      0.46,
+      0.26,
+      0.43,
+      0.49
+    ],
+    "branch_w": 2.53,
+    "hub_style": 0,
+    "hub_r": 6.14
+  }
+}

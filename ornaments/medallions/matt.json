@@ -1,0 +1,25 @@
+{
+  "name": "MATT",
+  "seed_hex": "c2fa6728b76321ae639712d17f808329",
+  "params": {
+    "arm_w": 3.97,
+    "arm_taper": 0.54,
+    "n_branch": 3,
+    "branch_pos": [
+      0.29,
+      0.42,
+      0.57,
+      0.59
+    ],
+    "branch_ang": 48.87,
+    "branch_frac": [
+      0.38,
+      0.22,
+      0.45,
+      0.35
+    ],
+    "branch_w": 2.1,
+    "hub_style": 2,
+    "hub_r": 7.04
+  }
+}

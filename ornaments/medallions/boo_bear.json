@@ -1,0 +1,25 @@
+{
+  "name": "BOO_BEAR",
+  "seed_hex": "ea0ba4b2edb24a7e4b2cb778b0b94e4d",
+  "params": {
+    "arm_w": 2.66,
+    "arm_taper": 0.63,
+    "n_branch": 3,
+    "branch_pos": [
+      0.37,
+      0.47,
+      0.58,
+      0.69
+    ],
+    "branch_ang": 46.24,
+    "branch_frac": [
+      0.25,
+      0.42,
+      0.34,
+      0.41
+    ],
+    "branch_w": 2.33,
+    "hub_style": 0,
+    "hub_r": 6.42
+  }
+}

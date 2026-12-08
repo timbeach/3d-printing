@@ -1,0 +1,25 @@
+{
+  "name": "MICHAEL",
+  "seed_hex": "2654f20d641591ec55f67291cd0e559e",
+  "params": {
+    "arm_w": 3.06,
+    "arm_taper": 0.73,
+    "n_branch": 3,
+    "branch_pos": [
+      0.26,
+      0.42,
+      0.51,
+      0.69
+    ],
+    "branch_ang": 47.33,
+    "branch_frac": [
+      0.49,
+      0.33,
+      0.37,
+      0.44
+    ],
+    "branch_w": 1.65,
+    "hub_style": 1,
+    "hub_r": 6.5
+  }
+}
