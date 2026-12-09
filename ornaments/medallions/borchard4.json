@@ -1,0 +1,25 @@
+{
+  "name": "BORCHARD",
+  "seed_hex": "ba6f0946c2d838b4d1a7315f57314f18",
+  "params": {
+    "arm_w": 3.21,
+    "arm_taper": 0.41,
+    "n_branch": 3,
+    "branch_pos": [
+      0.33,
+      0.58,
+      0.61,
+      0.65
+    ],
+    "branch_ang": 60.95,
+    "branch_frac": [
+      0.4,
+      0.26,
+      0.31,
+      0.3
+    ],
+    "branch_w": 1.79,
+    "hub_style": 1,
+    "hub_r": 6.43
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "MICKEY&JOHN",
+  "seed_hex": "6161d18784eae8e7e35204e325a1ee32",
+  "params": {
+    "arm_w": 3.13,
+    "arm_taper": 0.69,
+    "n_branch": 2,
+    "branch_pos": [
+      0.48,
+      0.68,
+      0.68,
+      0.69
+    ],
+    "branch_ang": 62.93,
+    "branch_frac": [
+      0.3,
+      0.2,
+      0.47,
+      0.24
+    ],
+    "branch_w": 2.23,
+    "hub_style": 1,
+    "hub_r": 8.3
+  }
+}

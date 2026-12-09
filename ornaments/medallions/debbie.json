@@ -1,0 +1,25 @@
+{
+  "name": "DEBBIE",
+  "seed_hex": "0701e2cdcb4a77bb1afaebc0a8d8226e",
+  "params": {
+    "arm_w": 2.61,
+    "arm_taper": 0.71,
+    "n_branch": 3,
+    "branch_pos": [
+      0.37,
+      0.46,
+      0.59,
+      0.63
+    ],
+    "branch_ang": 40.85,
+    "branch_frac": [
+      0.49,
+      0.48,
+      0.43,
+      0.4
+    ],
+    "branch_w": 2.45,
+    "hub_style": 1,
+    "hub_r": 5.9
+  }
+}
