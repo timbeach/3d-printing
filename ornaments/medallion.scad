@@ -38,8 +38,8 @@ font = "Noto Sans:style=Black";
 // Measured glyph widths (mm at size 6) for proportional arc spacing.
 // Fixed per-character steps weld wide glyphs: MASON read NASON.
 // seed_medallions.py parses these two lines; keep the format.
-glyph_chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdef_";
-glyph_w = [6.05, 4.58, 4.72, 5.05, 3.53, 3.52, 5.17, 5.1, 3.1, 2.95, 5.12, 3.9, 6.78, 5.67, 5.78, 4.32, 5.95, 5.1, 4.17, 4.51, 5.09, 5.78, 8.41, 5.98, 5.53, 4.63, 4.3, 3.49, 4.38, 4.26, 4.62, 4.12, 4.34, 4.29, 4.34, 4.34, 4.36, 4.45, 3.93, 4.46, 4.45, 3.47, 4.2];
+glyph_chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdef_&";
+glyph_w = [6.05, 4.58, 4.72, 5.05, 3.53, 3.52, 5.17, 5.1, 3.1, 2.95, 5.12, 3.9, 6.78, 5.67, 5.78, 4.32, 5.95, 5.1, 4.17, 4.51, 5.09, 5.78, 8.41, 5.98, 5.53, 4.63, 4.3, 3.49, 4.38, 4.26, 4.62, 4.12, 4.34, 4.29, 4.34, 4.34, 4.36, 4.45, 3.93, 4.46, 4.45, 3.47, 4.2, 6.41];
 
 include <snowflake_lib.scad>
 

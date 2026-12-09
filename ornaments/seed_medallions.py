@@ -30,19 +30,24 @@ MED_SCAD = Path(__file__).parent / "medallion.scad"
 
 ANU_URL = "https://api.quantumnumbers.anu.edu.au?length={n}&type=uint8"
 MAX_NAME = 12
-# 1..12 chars, A-Z with underscores allowed between letters only
-NAME_RE = re.compile(r"^(?=[A-Z_]{1,12}$)[A-Z](?:[A-Z_]*[A-Z])?$")
+# 1..12 chars, A-Z with _ and & allowed between letters only
+NAME_RE = re.compile(r"^(?=[A-Z_&]{1,12}$)[A-Z](?:[A-Z_&]*[A-Z])?$")
 
 
 def validate_name(name):
-    """Uppercase and validate: 1..12 characters A-Z, inner underscores ok."""
+    """Uppercase and validate: 1..12 characters A-Z, inner _ and & ok."""
     upper = name.upper()
     if not NAME_RE.fullmatch(upper):
         raise ValueError(
-            f"name {name!r} must be 1 to {MAX_NAME} characters A-Z, with "
-            "underscores only between letters (no spaces, digits, or accents)"
+            f"name {name!r} must be 1 to {MAX_NAME} characters A-Z, with _ "
+            "or & only between letters (no spaces, digits, or accents)"
         )
     return upper
+
+
+def file_slug(name):
+    """Filesystem-friendly stem: lowercase, & spelled out."""
+    return name.lower().replace("&", "and")
 
 
 def medallion_params(seed):
@@ -114,16 +119,24 @@ def name_arc_degrees(name):
     return mm * 180.0 / (math.pi * TEXT_R)
 
 
-def generate_medallions(names, source, out_dir, render_png=False):
-    """Render one medallion per name; returns the STL paths in input order."""
+def generate_medallions(names, source, out_dir, render_png=False,
+                        allow_repeats=False):
+    """Render one medallion per name; returns the STL paths in input order.
+
+    allow_repeats: a repeated name is a deliberate extra medallion with its
+    own seed; its files are numbered (borchard, borchard2, ...).
+    """
     cleaned = [validate_name(n) for n in names]  # fail before spending entropy
-    seen = set()
+    seen = {}
+    stems = []
     for name in cleaned:
-        if name in seen:
+        count = seen.get(name, 0) + 1
+        if count > 1 and not allow_repeats:
             raise ValueError(
                 f"duplicate name {name}: each recipient needs a distinct name"
             )
-        seen.add(name)
+        seen[name] = count
+        stems.append(file_slug(name) + (str(count) if count > 1 else ""))
         arc = name_arc_degrees(name)
         if arc > MAX_NAME_ARC_DEG:
             raise ValueError(
@@ -138,7 +151,7 @@ def generate_medallions(names, source, out_dir, render_png=False):
     for i, name in enumerate(cleaned):
         seed = entropy[i * SEED_BYTES:(i + 1) * SEED_BYTES]
         params = medallion_params(seed)
-        base = out_dir / name.lower()
+        base = out_dir / stems[i]
         base.with_suffix(".json").write_text(
             json.dumps({"name": name, "seed_hex": seed.hex(), "params": params},
                        indent=2) + "\n"
@@ -166,6 +179,8 @@ def main():
                     help='"anu" or an entropy device/file path')
     ap.add_argument("--out", default="medallions", help="output directory")
     ap.add_argument("--png", action="store_true", help="also render preview PNGs")
+    ap.add_argument("--allow-repeats", action="store_true",
+                    help="repeated names are extra medallions, numbered files")
     args = ap.parse_args()
     names = [ln.strip() for ln in Path(args.names).read_text().splitlines()
              if ln.strip()]
@@ -173,7 +188,8 @@ def main():
         ap.error(f"{args.names} contains no names")
     try:
         stls = generate_medallions(names, args.source, args.out,
-                                   render_png=args.png)
+                                   render_png=args.png,
+                                   allow_repeats=args.allow_repeats)
     except ValueError as e:
         raise SystemExit(f"seed_medallions: {e}")
     for stl in stls:

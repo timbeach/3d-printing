@@ -21,9 +21,14 @@ def test_validate_name_allows_inner_underscore():
     assert validate_name("Beach_Family") == "BEACH_FAMILY"
 
 
+def test_validate_name_allows_inner_ampersand():
+    assert validate_name("Mickey&John") == "MICKEY&JOHN"
+
+
 @pytest.mark.parametrize(
     "bad",
-    ["", "MASON CHAN", "ZOË", "WXYZWXYZWXYZX", "_BEACH", "BEACH_", "_"],
+    ["", "MASON CHAN", "ZOË", "WXYZWXYZWXYZX", "_BEACH", "BEACH_", "_",
+     "&JOHN", "JOHN&", "&"],
 )
 def test_validate_name_rejects(bad):
     with pytest.raises(ValueError):
@@ -94,6 +99,27 @@ def test_bad_name_rejected_before_entropy(tmp_path):
 def test_duplicate_names_rejected_before_entropy(tmp_path):
     with pytest.raises(ValueError, match="duplicate"):
         generate_medallions(["Alex", "alex"], "/nonexistent", tmp_path / "m")
+
+
+def test_ampersand_name_gets_spelled_out_filename(tmp_path):
+    src = tmp_path / "e.bin"
+    src.write_bytes(bytes(16))
+    out = generate_medallions(["Mickey&John"], str(src), tmp_path / "m")
+    assert out[0].name == "mickeyandjohn.stl"
+    j = json.loads((tmp_path / "m" / "mickeyandjohn.json").read_text())
+    assert j["name"] == "MICKEY&JOHN"
+
+
+def test_repeats_get_numbered_files_and_distinct_seeds(tmp_path):
+    src = tmp_path / "e.bin"
+    src.write_bytes(bytes(range(48)))
+    out = generate_medallions(["Borchard"] * 3, str(src), tmp_path / "m",
+                              allow_repeats=True)
+    assert [p.name for p in out] == ["borchard.stl", "borchard2.stl",
+                                     "borchard3.stl"]
+    seeds = {json.loads((tmp_path / "m" / f"{s}.json").read_text())["seed_hex"]
+             for s in ["borchard", "borchard2", "borchard3"]}
+    assert len(seeds) == 3
 
 
 def test_overlong_arc_name_rejected_before_entropy(tmp_path):
