@@ -1,0 +1,30 @@
+{
+  "seed_hex": "9c38f71a64354b7217c21a468bc543d5",
+  "params": {
+    "arm_l": 17.81,
+    "arm_w": 1.93,
+    "arm_taper": 0.89,
+    "n_branch": 2,
+    "branch_pos": [
+      0.33,
+      0.34,
+      0.37,
+      0.38
+    ],
+    "branch_ang": 40.53,
+    "branch_frac": [
+      0.37,
+      0.24,
+      0.27,
+      0.33
+    ],
+    "branch_w": 1.75,
+    "hub_style": 1,
+    "hub_r": 3.32,
+    "tip_style": 0
+  },
+  "design": {
+    "eyelet": "tip",
+    "size": "mini"
+  }
+}
