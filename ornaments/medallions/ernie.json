@@ -1,0 +1,25 @@
+{
+  "name": "ERNIE",
+  "seed_hex": "52f3b0cf02bc8734712485e35b5bc020",
+  "params": {
+    "arm_w": 3.93,
+    "arm_taper": 0.64,
+    "n_branch": 2,
+    "branch_pos": [
+      0.22,
+      0.32,
+      0.49,
+      0.6
+    ],
+    "branch_ang": 50.41,
+    "branch_frac": [
+      0.24,
+      0.36,
+      0.47,
+      0.31
+    ],
+    "branch_w": 1.96,
+    "hub_style": 0,
+    "hub_r": 7.76
+  }
+}
