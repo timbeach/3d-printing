@@ -10,7 +10,7 @@ from seed_medallions import (
     read_entropy_anu,
     validate_name,
 )
-from test_seed_flakes import _stl_vertices
+from test_seed_flakes import _stl_components, _stl_vertices
 
 
 def test_validate_name_uppercases():
@@ -127,30 +127,6 @@ def test_overlong_arc_name_rejected_before_entropy(tmp_path):
     with pytest.raises(ValueError, match="arc"):
         generate_medallions(["WWWWWWWWWWWW"], "/nonexistent", tmp_path / "m")
 
-
-def _stl_components(stl_path):
-    import subprocess  # noqa: F401  (kept local; helper is test-only)
-    verts, tris, cur = {}, [], []
-    for line in stl_path.read_text().splitlines():
-        p = line.split()
-        if p and p[0] == "vertex":
-            v = tuple(round(float(x), 4) for x in p[1:4])
-            cur.append(verts.setdefault(v, len(verts)))
-            if len(cur) == 3:
-                tris.append(tuple(cur))
-                cur = []
-    parent = list(range(len(verts)))
-
-    def find(a):
-        while parent[a] != a:
-            parent[a] = parent[parent[a]]
-            a = parent[a]
-        return a
-
-    for a, b, c in tris:
-        parent[find(b)] = find(a)
-        parent[find(c)] = find(a)
-    return len({find(i) for i in range(len(verts))})
 
 
 @pytest.mark.parametrize("pair", ["MM", "WW"])

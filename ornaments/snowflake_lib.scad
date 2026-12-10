@@ -4,6 +4,8 @@
 // include is textual, so those variables are visible here.
 
 tip_w = max(arm_w * arm_taper, 1.6);
+// decoration scale for tip ornaments; includers may set deco_s (minis)
+_ds = is_undef(deco_s) ? 1 : deco_s;
 
 // +x half of one arm pointing along +y, branch roots centered on the spine
 module half_arm() {
@@ -37,8 +39,8 @@ module hub2d() {
 module tip2d() {
     if (tip_style == 1)
         translate([0, arm_l])
-            polygon([[0, -4], [2.5, 0], [0, 4], [-2.5, 0]]);
+            polygon([[0, -4 * _ds], [2.5 * _ds, 0], [0, 4 * _ds], [-2.5 * _ds, 0]]);
     else if (tip_style == 2)
         translate([0, arm_l])
-            circle(r = 3.5, $fn = 6);
+            circle(r = 3.5 * _ds, $fn = 6);
 }

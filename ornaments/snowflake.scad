@@ -20,6 +20,13 @@ hub_r = 7;             // 5.5..8.5 mm
 tip_style = 1;         // 0 plain, 1 diamond, 2 hexagon
 thickness = 2.4;       // mm
 
+// Design options (not entropy). Defaults reproduce the original flakes.
+eyelet = 0;            // 0: ring past the top tip; 1: eyelet inside the tip
+eyelet_r = 4;          // tip-eyelet boss radius
+eyelet_hole_r = 2;     // hook hole radius
+eyelet_out = 2.5;      // how far the boss reaches past the arm tip
+deco_s = 1;            // tip-ornament scale (0.5 for minis)
+
 include <snowflake_lib.scad>
 
 // Hanging loop on arm 0 only: ring overlapping the arm tip
@@ -32,18 +39,47 @@ module loop2d() {
 }
 
 module snowflake() {
-    linear_extrude(thickness)
-        union() {
-            hub2d();
-            // Arm 0 carries the hanging loop instead of a tip ornament,
-            // which would intrude into the 4 mm hole.
-            for (a = [0 : 5])
-                rotate([0, 0, a * 60]) {
-                    arm();
-                    if (a > 0) tip2d();
+    if (eyelet == 0)
+        linear_extrude(thickness)
+            union() {
+                hub2d();
+                // Arm 0 carries the hanging loop instead of a tip ornament,
+                // which would intrude into the 4 mm hole.
+                for (a = [0 : 5])
+                    rotate([0, 0, a * 60]) {
+                        arm();
+                        if (a > 0) tip2d();
+                    }
+                loop2d();
+            }
+    else
+        // Eyelet inside the top tip: a boss on arm 0 with the hole cut
+        // after the union, so no branch can ever fill it. Arm 0's spine
+        // is trimmed above the boss centre so its square end can't poke
+        // out past the round boss.
+        linear_extrude(thickness)
+            difference() {
+                union() {
+                    hub2d();
+                    for (a = [0 : 5])
+                        rotate([0, 0, a * 60]) {
+                            if (a == 0)
+                                difference() {
+                                    arm();
+                                    translate([-arm_w, eyelet_cy])
+                                        square([2 * arm_w, arm_l]);
+                                }
+                            else {
+                                arm();
+                                tip2d();
+                            }
+                        }
+                    translate([0, eyelet_cy]) circle(r = eyelet_r);
                 }
-            loop2d();
-        }
+                translate([0, eyelet_cy]) circle(r = eyelet_hole_r);
+            }
 }
+
+eyelet_cy = arm_l + eyelet_out - eyelet_r;  // tip-eyelet centre on arm 0
 
 snowflake();

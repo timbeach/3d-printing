@@ -61,6 +61,26 @@ python3 -c "import sys; sys.stdout.buffer.write(bytes.fromhex('SEEDHEX'))" > /tm
 python3 seed_flakes.py --count 1 --source /tmp/seed.bin --out /tmp/reprint
 ```
 
+## Eyelet and size options
+
+Two design options, recorded in each flake's sidecar under `design`:
+
+- `--eyelet tip` puts the hook hole inside the top arm, flush with its
+  tip, instead of the original ring past it. The hole is cut after
+  everything is merged, so no branch can fill it, and the top branch cap
+  drops (0.68 full, 0.50 mini) so branches stay clear of the hole.
+- `--size mini` makes 1.5 inch flakes (about 35 mm). Lengths roughly
+  halve while every strut stays at least 1.6 mm wide. Minis need
+  `--eyelet tip`.
+
+```
+python3 seed_flakes.py --count 8 --source /dev/ttyACM0 --out flakes_tip --png --eyelet tip
+python3 seed_flakes.py --count 34 --source /dev/ttyACM0 --out minis --png --eyelet tip --size mini
+```
+
+The defaults (`--eyelet ring --size full`) reproduce the original
+flakes byte for byte; a test guards that.
+
 ## Medallions (personalized)
 
 `medallion.scad` wraps the same seeded snowflake in a 70 mm ring with the
