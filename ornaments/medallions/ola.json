@@ -1,0 +1,25 @@
+{
+  "name": "OLA",
+  "seed_hex": "afa9732af68bb288d1f0bed8e7570bbe",
+  "params": {
+    "arm_w": 3.53,
+    "arm_taper": 0.56,
+    "n_branch": 2,
+    "branch_pos": [
+      0.49,
+      0.5,
+      0.58,
+      0.71
+    ],
+    "branch_ang": 60.95,
+    "branch_frac": [
+      0.48,
+      0.42,
+      0.45,
+      0.47
+    ],
+    "branch_w": 1.94,
+    "hub_style": 2,
+    "hub_r": 5.63
+  }
+}

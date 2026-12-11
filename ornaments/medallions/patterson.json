@@ -1,0 +1,25 @@
+{
+  "name": "PATTERSON",
+  "seed_hex": "13a3676649fad24ee22072f455770cd6",
+  "params": {
+    "arm_w": 3.49,
+    "arm_taper": 0.54,
+    "n_branch": 2,
+    "branch_pos": [
+      0.37,
+      0.38,
+      0.64,
+      0.72
+    ],
+    "branch_ang": 62.82,
+    "branch_frac": [
+      0.24,
+      0.33,
+      0.49,
+      0.3
+    ],
+    "branch_w": 2.07,
+    "hub_style": 0,
+    "hub_r": 5.64
+  }
+}

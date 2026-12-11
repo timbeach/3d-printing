@@ -1,0 +1,25 @@
+{
+  "name": "PABLO",
+  "seed_hex": "852a913aeba5c93349d90012663f405a",
+  "params": {
+    "arm_w": 2.83,
+    "arm_taper": 0.6,
+    "n_branch": 3,
+    "branch_pos": [
+      0.32,
+      0.55,
+      0.62,
+      0.69
+    ],
+    "branch_ang": 46.02,
+    "branch_frac": [
+      0.46,
+      0.2,
+      0.22,
+      0.32
+    ],
+    "branch_w": 1.85,
+    "hub_style": 1,
+    "hub_r": 6.25
+  }
+}

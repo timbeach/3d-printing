@@ -1,0 +1,25 @@
+{
+  "name": "ANCALADE",
+  "seed_hex": "51777f374e801579df31fbac3856aec5",
+  "params": {
+    "arm_w": 3.25,
+    "arm_taper": 0.57,
+    "n_branch": 3,
+    "branch_pos": [
+      0.26,
+      0.38,
+      0.46,
+      0.48
+    ],
+    "branch_ang": 62.49,
+    "branch_frac": [
+      0.26,
+      0.5,
+      0.4,
+      0.27
+    ],
+    "branch_w": 1.94,
+    "hub_style": 0,
+    "hub_r": 7.55
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "MICHELLE",
+  "seed_hex": "bcc9b1eb355db76dd1c27686fdf3703a",
+  "params": {
+    "arm_w": 3.7,
+    "arm_taper": 0.64,
+    "n_branch": 3,
+    "branch_pos": [
+      0.33,
+      0.41,
+      0.44,
+      0.59
+    ],
+    "branch_ang": 60.95,
+    "branch_frac": [
+      0.43,
+      0.34,
+      0.36,
+      0.5
+    ],
+    "branch_w": 2.55,
+    "hub_style": 1,
+    "hub_r": 6.82
+  }
+}

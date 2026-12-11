@@ -1,0 +1,25 @@
+{
+  "name": "ZACK",
+  "seed_hex": "83144506846142a2f5dbd45ca2db76d2",
+  "params": {
+    "arm_w": 2.71,
+    "arm_taper": 0.49,
+    "n_branch": 2,
+    "branch_pos": [
+      0.35,
+      0.41,
+      0.48,
+      0.54
+    ],
+    "branch_ang": 64.9,
+    "branch_frac": [
+      0.46,
+      0.45,
+      0.31,
+      0.39
+    ],
+    "branch_w": 2.46,
+    "hub_style": 1,
+    "hub_r": 6.89
+  }
+}

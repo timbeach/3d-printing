@@ -1,0 +1,25 @@
+{
+  "name": "EMELY",
+  "seed_hex": "709c448d277e0575c821e0da10129196",
+  "params": {
+    "arm_w": 3.46,
+    "arm_taper": 0.49,
+    "n_branch": 2,
+    "branch_pos": [
+      0.23,
+      0.3,
+      0.45,
+      0.47
+    ],
+    "branch_ang": 59.96,
+    "branch_frac": [
+      0.24,
+      0.46,
+      0.46,
+      0.22
+    ],
+    "branch_w": 1.67,
+    "hub_style": 1,
+    "hub_r": 7.21
+  }
+}

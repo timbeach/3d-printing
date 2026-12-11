@@ -1,0 +1,25 @@
+{
+  "name": "CHRISTOPH",
+  "seed_hex": "50a07cf448b77c79561e22bd10d7af45",
+  "params": {
+    "arm_w": 3.48,
+    "arm_taper": 0.57,
+    "n_branch": 3,
+    "branch_pos": [
+      0.36,
+      0.46,
+      0.47,
+      0.59
+    ],
+    "branch_ang": 47.44,
+    "branch_frac": [
+      0.24,
+      0.24,
+      0.42,
+      0.22
+    ],
+    "branch_w": 2.44,
+    "hub_style": 1,
+    "hub_r": 7.56
+  }
+}

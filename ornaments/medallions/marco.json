@@ -1,0 +1,25 @@
+{
+  "name": "MARCO",
+  "seed_hex": "40b3eb40602f3a0d7072ad1429517c12",
+  "params": {
+    "arm_w": 3.58,
+    "arm_taper": 0.72,
+    "n_branch": 3,
+    "branch_pos": [
+      0.25,
+      0.31,
+      0.34,
+      0.41
+    ],
+    "branch_ang": 50.3,
+    "branch_frac": [
+      0.33,
+      0.4,
+      0.22,
+      0.25
+    ],
+    "branch_w": 1.92,
+    "hub_style": 1,
+    "hub_r": 6.96
+  }
+}

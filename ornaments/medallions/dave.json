@@ -1,0 +1,25 @@
+{
+  "name": "DAVE",
+  "seed_hex": "988e314378cd92d5066ae43f1ee7962f",
+  "params": {
+    "arm_w": 3.38,
+    "arm_taper": 0.47,
+    "n_branch": 3,
+    "branch_pos": [
+      0.46,
+      0.51,
+      0.63,
+      0.65
+    ],
+    "branch_ang": 38.66,
+    "branch_frac": [
+      0.32,
+      0.47,
+      0.27,
+      0.24
+    ],
+    "branch_w": 2.51,
+    "hub_style": 0,
+    "hub_r": 7.26
+  }
+}

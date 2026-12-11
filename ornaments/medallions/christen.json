@@ -1,0 +1,25 @@
+{
+  "name": "CHRISTEN",
+  "seed_hex": "dfd5a5ed3df0304582368f9e97e3854b",
+  "params": {
+    "arm_w": 3.77,
+    "arm_taper": 0.63,
+    "n_branch": 2,
+    "branch_pos": [
+      0.32,
+      0.34,
+      0.36,
+      0.7
+    ],
+    "branch_ang": 52.27,
+    "branch_frac": [
+      0.26,
+      0.37,
+      0.39,
+      0.38
+    ],
+    "branch_w": 2.49,
+    "hub_style": 1,
+    "hub_r": 7.06
+  }
+}

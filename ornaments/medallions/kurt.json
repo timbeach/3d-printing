@@ -1,0 +1,25 @@
+{
+  "name": "KURT",
+  "seed_hex": "b92127a5da854155e9db1c8fbf81aca8",
+  "params": {
+    "arm_w": 2.78,
+    "arm_taper": 0.45,
+    "n_branch": 2,
+    "branch_pos": [
+      0.35,
+      0.39,
+      0.49,
+      0.66
+    ],
+    "branch_ang": 63.58,
+    "branch_frac": [
+      0.46,
+      0.23,
+      0.37,
+      0.42
+    ],
+    "branch_w": 2.11,
+    "hub_style": 1,
+    "hub_r": 7.52
+  }
+}
